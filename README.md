@@ -39,8 +39,8 @@ Everything starting with `VITE_` ends up in the public bundle. Never put a servi
 ## Set up Supabase
 
 1. **Create the tables and rules.** In the SQL editor, run these files in order:
-   1. `supabase/migrations/20261230000100_schema.sql`
-   2. `supabase/migrations/20261230000200_access.sql`
+   1. `supabase/migrations/20261230140509_schema.sql`
+   2. `supabase/migrations/20261230141828_access.sql`
    3. `supabase/seed.sql` for the starter content. It never overwrites existing rows.
 
    With the Supabase CLI: `supabase link --project-ref <ref>`, then `supabase db push --include-seed`.
