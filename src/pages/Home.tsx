@@ -5,7 +5,7 @@ import { Constellation } from '../components/background/Constellation';
 import { ClosingCta } from '../components/ClosingCta';
 import { Expertise } from '../components/Expertise';
 import { SectionRail } from '../components/layout/SectionRail';
-import { ProjectCard, ProjectCardSkeleton, projectLayout } from '../components/ProjectCard';
+import { ProjectShowcase, ProjectShowcaseSkeleton } from '../components/ProjectShowcase';
 import { Seo } from '../components/Seo';
 import { useSocials } from '../components/SocialLinks';
 import { Button } from '../components/ui/Button';
@@ -143,26 +143,10 @@ function SelectedWork() {
         <ErrorState title="The projects did not load." onRetry={reload} />
       ) : featured?.length === 0 ? (
         <EmptyState title="New work is on its way.">Featured projects will appear here once they are published.</EmptyState>
+      ) : featured ? (
+        <ProjectShowcase projects={featured} />
       ) : (
-        <div className="grid gap-x-10 gap-y-16 lg:grid-cols-12 lg:gap-y-28">
-          {featured
-            ? featured.map((project, i) => {
-                const { shape, span } = projectLayout(i, featured.length);
-                return (
-                  <div key={project.id} className={span}>
-                    <ProjectCard project={project} shape={shape} />
-                  </div>
-                );
-              })
-            : [0, 1, 2].map((i) => {
-                const { shape, span } = projectLayout(i, 3);
-                return (
-                  <div key={i} className={span}>
-                    <ProjectCardSkeleton shape={shape} />
-                  </div>
-                );
-              })}
-        </div>
+        <ProjectShowcaseSkeleton />
       )}
     </section>
   );

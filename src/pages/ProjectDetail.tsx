@@ -5,7 +5,7 @@ import { BrandIcon } from '../components/BrandIcon';
 import { ClosingCta } from '../components/ClosingCta';
 import { Gallery } from '../components/Gallery';
 import { PageHeader } from '../components/PageHeader';
-import { ProjectCard, ProjectCover } from '../components/ProjectCard';
+import { ProjectCard, ProjectPhoto, trackPointer } from '../components/ProjectCard';
 import { Seo } from '../components/Seo';
 import { Button } from '../components/ui/Button';
 import { Prose } from '../components/ui/Prose';
@@ -79,8 +79,13 @@ function Detail({ project, all }: { project: Project; all: Project[] }) {
       <PageHeader title={project.title}>{project.short_description}</PageHeader>
 
       <div className="shell">
-        <RevealImage className="relative aspect-[4/3] overflow-hidden rounded-md bg-card sm:aspect-[21/10]">
-          <ProjectCover project={project} sizes="100vw" eager />
+        <RevealImage>
+          <div
+            onPointerMove={trackPointer}
+            className="edge-light aspect-[4/3] overflow-hidden rounded-md bg-card sm:aspect-[21/10]"
+          >
+            <ProjectPhoto project={project} sizes="100vw" eager />
+          </div>
         </RevealImage>
       </div>
 
@@ -151,7 +156,7 @@ function Detail({ project, all }: { project: Project; all: Project[] }) {
         <section className="border-t border-line bg-panel/60">
           <div className="shell section-y">
             <h2 className="mb-12 text-title">Related projects</h2>
-            <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
+            <div className="grid gap-5 md:grid-cols-2">
               {others.map((other) => (
                 <ProjectCard key={other.id} project={other} />
               ))}

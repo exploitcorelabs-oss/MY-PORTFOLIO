@@ -144,6 +144,36 @@
     opacity: 1;
   }
 
+  /* The shared hover effect for project photos. */
+  .photo-zoom {
+    position: absolute;
+    inset: -0.5rem;
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .photo-spotlight {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 10, 13, 0.55);
+    backdrop-filter: grayscale(1);
+    mask: radial-gradient(20rem circle at var(--px, 50%) var(--py, 50%), transparent 40%, #000);
+    opacity: 0;
+    transition: opacity 0.45s;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .edge-light:hover .photo-zoom {
+      transform: translate(var(--shift-x, 0), var(--shift-y, 0)) scale(1.06);
+    }
+    .edge-light:hover .photo-spotlight {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .edge-light:hover .photo-zoom {
+      transform: none;
+    }
+  }
+
   .field {
     @apply w-full rounded-md border border-line-strong bg-panel px-4 py-3 text-base text-fg transition-colors;
   }
