@@ -20,9 +20,25 @@ export function ProjectCover({
 }) {
   const fill = `absolute inset-0 size-full object-cover ${className}`;
   return project.thumbnail_url ? (
-    <Picture src={project.thumbnail_url} alt={project.thumbnail_alt} sizes={sizes} eager={eager} className={fill} />
+    <Picture src={project.thumbnail_url} alt={project.thumbnail_alt} sizes={sizes} eager={eager} className={`${fill} object-top`} />
   ) : (
     <ProjectArt slug={project.slug} className={fill} />
+  );
+}
+
+/**
+ * The hover effect every project photo shares, whatever image is uploaded: it
+ * zooms and follows the pointer, which lights it while the rest dims to grey.
+ * Goes inside an `.edge-light` box that calls `trackPointer`.
+ */
+export function ProjectPhoto(props: { project: Project; sizes?: string; eager?: boolean }) {
+  return (
+    <>
+      <div className="photo-zoom">
+        <ProjectCover {...props} />
+      </div>
+      <div aria-hidden className="photo-spotlight" />
+    </>
   );
 }
 
@@ -70,9 +86,7 @@ export function ProjectCard({ project, heading: Heading = 'h3' }: { project: Pro
         onPointerMove={trackPointer}
         className="edge-light group relative block aspect-[4/5] overflow-hidden rounded-md bg-card sm:aspect-[4/3]"
       >
-        <div className="absolute -inset-2 transition-transform duration-700 ease-out-expo group-hover:scale-[1.035] motion-safe:group-hover:translate-x-[var(--shift-x,0)] motion-safe:group-hover:translate-y-[var(--shift-y,0)]">
-          <ProjectCover project={project} sizes="(min-width: 768px) 50vw, 100vw" />
-        </div>
+        <ProjectPhoto project={project} sizes="(min-width: 768px) 50vw, 100vw" />
         <div className="absolute inset-x-0 bottom-0 bg-ink/90 px-5 pt-1 pb-5 before:absolute before:inset-x-0 before:bottom-full before:h-24 before:bg-linear-to-t before:from-ink/90 before:to-transparent sm:px-7 sm:pb-7">
           <ProjectMeta project={project} />
           <Heading className="mt-2 text-heading">{project.title}</Heading>

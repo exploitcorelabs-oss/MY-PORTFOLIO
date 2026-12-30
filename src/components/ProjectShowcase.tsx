@@ -1,10 +1,10 @@
 import { ArrowUpRight } from 'lucide-react';
 import { m } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useMedia } from '../lib/media';
 import type { Project } from '../lib/types';
-import { ProjectCard, ProjectCover, ProjectMeta, trackPointer } from './ProjectCard';
+import { ProjectCard, ProjectMeta, ProjectPhoto, trackPointer } from './ProjectCard';
 import { Reveal } from './ui/Reveal';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -33,6 +33,17 @@ function Index({ projects, heading: Heading = 'h3' }: Props) {
   const [view, setView] = useState({ active: 0, previous: -1, turn: 0 });
   const show = (index: number) =>
     setView((now) => (now.active === index ? now : { active: index, previous: now.active, turn: now.turn + 1 }));
+
+  // Heading right, towards the photo, can cross other rows. Those only open if the pointer settles there.
+  const settle = useRef(0);
+  const cancel = () => window.clearTimeout(settle.current);
+  useEffect(() => cancel, []);
+  const point = (event: PointerEvent, index: number) => {
+    cancel();
+    if (event.movementX > Math.abs(event.movementY) * 0.4) settle.current = window.setTimeout(() => show(index), 180);
+    else show(index);
+  };
+
   const current = projects[view.active] ?? projects[0];
   if (!current) return null;
   const upward = view.active > view.previous;
@@ -43,14 +54,14 @@ function Index({ projects, heading: Heading = 'h3' }: Props) {
 
   return (
     <div className="grid grid-cols-[1fr_1.1fr] items-start gap-x-14 xl:gap-x-20">
-      <ul className="border-t border-line">
+      <ul className="border-t border-line" onPointerLeave={cancel}>
         {projects.map((project, i) => {
           const active = project === current;
           return (
             <li key={project.id} className="border-b border-line">
               <Link
                 to={`/projects/${project.slug}`}
-                onPointerEnter={() => show(i)}
+                onPointerMove={(event) => point(event, i)}
                 onFocus={() => show(i)}
                 className="relative block py-6"
               >
@@ -93,9 +104,14 @@ function Index({ projects, heading: Heading = 'h3' }: Props) {
                     animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
                     transition={{ duration: 0.75, ease: EASE }}
                   >
-                    <div className="absolute -inset-2 transition-transform duration-700 ease-out-expo group-hover:scale-[1.035] motion-safe:group-hover:translate-x-[var(--shift-x,0)] motion-safe:group-hover:translate-y-[var(--shift-y,0)]">
-                      <ProjectCover project={project} sizes="50vw" />
-                    </div>
+                    <m.div
+                      className="absolute inset-0"
+                      initial={turn === 0 ? false : { scale: 1.12 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 1.1, ease: EASE }}
+                    >
+                      <ProjectPhoto project={project} sizes="50vw" />
+                    </m.div>
                   </m.div>
                 ),
             )}
