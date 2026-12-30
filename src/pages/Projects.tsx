@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { ClosingCta } from '../components/ClosingCta';
 import { PageHeader } from '../components/PageHeader';
-import { ProjectCard, ProjectCardSkeleton, projectLayout } from '../components/ProjectCard';
+import { ProjectShowcase, ProjectShowcaseSkeleton } from '../components/ProjectShowcase';
 import { Seo } from '../components/Seo';
 import { Button } from '../components/ui/Button';
 import { EmptyState, ErrorState } from '../components/ui/States';
@@ -62,26 +62,10 @@ export default function Projects() {
                   )
                 }
               />
+            ) : shown ? (
+              <ProjectShowcase key={category} projects={shown} heading="h2" />
             ) : (
-              <div className="grid gap-x-10 gap-y-16 lg:grid-cols-12 lg:gap-y-28">
-                {shown
-                  ? shown.map((project, i) => {
-                      const { shape, span } = projectLayout(i, shown.length);
-                      return (
-                        <div key={`${category}-${project.id}`} className={span}>
-                          <ProjectCard project={project} shape={shape} heading="h2" />
-                        </div>
-                      );
-                    })
-                  : [0, 1, 2].map((i) => {
-                      const { shape, span } = projectLayout(i, 3);
-                      return (
-                        <div key={i} className={span}>
-                          <ProjectCardSkeleton shape={shape} />
-                        </div>
-                      );
-                    })}
-              </div>
+              <ProjectShowcaseSkeleton />
             )}
           </>
         )}

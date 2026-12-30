@@ -151,7 +151,7 @@ function Detail({ project, all }: { project: Project; all: Project[] }) {
         <section className="border-t border-line bg-panel/60">
           <div className="shell section-y">
             <h2 className="mb-12 text-title">Related projects</h2>
-            <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
+            <div className="grid gap-5 md:grid-cols-2">
               {others.map((other) => (
                 <ProjectCard key={other.id} project={other} />
               ))}
