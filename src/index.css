@@ -1,0 +1,346 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --color-ink: #080a0d;
+  --color-panel: #0d1117;
+  --color-card: #111820;
+  --color-fg: #f5f7fa;
+  --color-mute: #9ca3af;
+  --color-accent: #22c55e;
+  --color-aqua: #22d3ee;
+  --color-danger: #f87171;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.18);
+
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --radius-md: 6px;
+  --shadow-lift: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    /* No background here: it would paint over the fixed backdrop, which sits below. */
+    @apply font-sans text-fg antialiased;
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  main:focus,
+  h1:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+@utility section-y {
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+@utility text-hero {
+  /* Phones get a steeper scale so each heading line still fits on one row. */
+  font-size: max(min(9.4vw, 3.4rem), min(7.2vw, 6.5rem));
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+@utility text-title {
+  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+@utility text-heading {
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+@utility text-lead {
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.65;
+}
+@utility tech {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: -0.01em;
+}
+
+@layer components {
+  /* Text link whose underline draws in from the left. */
+  .link-line {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.4s var(--ease-out-expo), color 0.2s;
+  }
+  .link-line:hover,
+  .group:hover .link-line,
+  .link-line[aria-current='page'] {
+    background-size: 100% 1px;
+  }
+
+  /* Border that lights up along the edge nearest the pointer. */
+  .edge-light {
+    position: relative;
+  }
+  .edge-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      22rem circle at var(--px, 50%) var(--py, 0%),
+      rgba(34, 197, 94, 0.75),
+      rgba(255, 255, 255, 0.1) 60%
+    );
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .edge-light:hover::before,
+  .edge-light:focus-visible::before {
+    opacity: 1;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line-strong bg-panel px-4 py-3 text-base text-fg transition-colors;
+  }
+  .field::placeholder {
+    color: #737d8a;
+  }
+  .field:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+
+  .skeleton {
+    background: linear-gradient(100deg, var(--color-panel) 35%, var(--color-card) 50%, var(--color-panel) 65%) 0 0 /
+      250% 100%;
+    border-radius: 6px;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  /* Page backdrop */
+  .grid-texture {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(120% 80% at 50% 0%, #000 20%, transparent 85%);
+  }
+  .ambient {
+    position: absolute;
+    width: 80vmax;
+    height: 80vmax;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .ambient-green {
+    top: -45vmax;
+    right: -25vmax;
+    background: radial-gradient(closest-side, rgba(34, 197, 94, 0.11), transparent);
+    animation: drift-a 38s ease-in-out infinite alternate;
+  }
+  .ambient-cyan {
+    bottom: -50vmax;
+    left: -35vmax;
+    background: radial-gradient(closest-side, rgba(34, 211, 238, 0.06), transparent);
+    animation: drift-b 46s ease-in-out infinite alternate;
+  }
+  .cursor-glow {
+    position: absolute;
+    width: 44rem;
+    height: 44rem;
+    margin: -22rem 0 0 -22rem;
+    background: radial-gradient(closest-side, rgba(34, 197, 94, 0.055), transparent);
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+
+  .page-sweep {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 70;
+    background: var(--color-accent);
+    transform-origin: left;
+    animation: sweep 0.8s var(--ease-out-expo) forwards;
+    pointer-events: none;
+  }
+  .live-dot {
+    @apply relative inline-block size-2 shrink-0 rounded-full bg-accent;
+  }
+  .live-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: ping 2.6s ease-out infinite;
+  }
+  .scroll-cue::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    animation: cue 2.4s var(--ease-out-expo) infinite;
+  }
+
+  /* Project artwork */
+  .art-flow {
+    stroke-dasharray: 10 14;
+    animation: flow 2.8s linear infinite;
+  }
+  .art-trace {
+    stroke-dasharray: 0.22 1;
+    animation: trace 4.5s linear infinite;
+  }
+  .art-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 90s linear infinite;
+  }
+  .art-breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+@keyframes drift-a {
+  to {
+    transform: translate(-22vw, 18vh) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(26vw, -14vh) scale(1.1);
+  }
+}
+@keyframes sweep {
+  0% {
+    transform: scaleX(0);
+  }
+  60% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes ping {
+  0% {
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1.22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .art-trace {
+    stroke-dasharray: none;
+    animation: none !important;
+  }
+}
+/* Phones keep the lighting but not its movement. */
+@media (max-width: 767px) {
+  .ambient {
+    animation: none;
+    will-change: auto;
+  }
+}
