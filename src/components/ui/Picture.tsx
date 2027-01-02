@@ -12,12 +12,15 @@ export function Picture({
   alt,
   sizes = '100vw',
   eager = false,
+  preload = false,
   className = '',
 }: {
   src: string;
   alt: string;
   sizes?: string;
   eager?: boolean;
+  /** Loads without waiting to scroll into view, at normal priority. */
+  preload?: boolean;
   className?: string;
 }) {
   const [loaded, setLoaded] = useState(false);
@@ -30,7 +33,7 @@ export function Picture({
       srcSet={srcSet}
       sizes={srcSet ? sizes : undefined}
       alt={alt}
-      loading={eager ? 'eager' : 'lazy'}
+      loading={eager || preload ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
       decoding="async"
       ref={(node) => {

@@ -5,6 +5,7 @@ import { Constellation } from '../components/background/Constellation';
 import { ClosingCta } from '../components/ClosingCta';
 import { Expertise } from '../components/Expertise';
 import { SectionRail } from '../components/layout/SectionRail';
+import { ProjectMarquee } from '../components/ProjectMarquee';
 import { ProjectShowcase, ProjectShowcaseSkeleton } from '../components/ProjectShowcase';
 import { Seo } from '../components/Seo';
 import { useSocials } from '../components/SocialLinks';
@@ -27,6 +28,8 @@ const SECTIONS = [
   { id: 'services', label: 'Services' },
   { id: 'talk', label: 'Start a conversation' },
 ];
+/** With fewer featured projects the rows would mostly repeat themselves, so a list is shown instead. */
+const MOVING_ROWS_FROM = 6;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function Home() {
@@ -129,24 +132,30 @@ function Hero() {
 
 function SelectedWork() {
   const { data, error, reload } = useResource('projects', fetchProjects);
-  const featured = data?.filter((p) => p.featured).slice(0, 5);
+  const featured = data?.filter((p) => p.featured);
   return (
-    <section id="work" className="shell section-y">
-      <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16">
+    <section id="work" className="section-y">
+      <Reveal className="shell mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16">
         <h2 className="text-title">Selected work</h2>
         <Link to="/projects" className="group flex items-center gap-2 py-2">
           <span className="link-line">All projects</span>
           <ArrowUpRight className="size-4 text-accent" aria-hidden />
         </Link>
       </Reveal>
-      {error ? (
-        <ErrorState title="The projects did not load." onRetry={reload} />
-      ) : featured?.length === 0 ? (
-        <EmptyState title="New work is on its way.">Featured projects will appear here once they are published.</EmptyState>
-      ) : featured ? (
-        <ProjectShowcase projects={featured} />
+      {featured && featured.length >= MOVING_ROWS_FROM ? (
+        <ProjectMarquee projects={featured} />
       ) : (
-        <ProjectShowcaseSkeleton />
+        <div className="shell">
+          {error ? (
+            <ErrorState title="The projects did not load." onRetry={reload} />
+          ) : featured?.length === 0 ? (
+            <EmptyState title="New work is on its way.">Featured projects will appear here once they are published.</EmptyState>
+          ) : featured ? (
+            <ProjectShowcase projects={featured} />
+          ) : (
+            <ProjectShowcaseSkeleton />
+          )}
+        </div>
       )}
     </section>
   );

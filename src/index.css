@@ -157,15 +157,24 @@
     backdrop-filter: grayscale(1);
     mask: radial-gradient(20rem circle at var(--px, 50%) var(--py, 50%), transparent 40%, #000);
     opacity: 0;
-    transition: opacity 0.45s;
+    visibility: hidden;
+    transition: opacity 0.45s, visibility 0.45s;
     pointer-events: none;
   }
+  /* Moving rows: the hovered panel stands out. */
+  .marquee li {
+    transition: opacity 0.4s;
+  }
   @media (hover: hover) {
+    .marquee:has(a:hover) li:not(:hover) {
+      opacity: 0.35;
+    }
     .edge-light:hover .photo-zoom {
       transform: translate(var(--shift-x, 0), var(--shift-y, 0)) scale(1.06);
     }
     .edge-light:hover .photo-spotlight {
       opacity: 1;
+      visibility: visible;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -265,11 +274,7 @@
     animation: cue 2.4s var(--ease-out-expo) infinite;
   }
 
-  /* Project artwork */
-  .art-flow {
-    stroke-dasharray: 10 14;
-    animation: flow 2.8s linear infinite;
-  }
+  /* Line artwork */
   .art-trace {
     stroke-dasharray: 0.22 1;
     animation: trace 4.5s linear infinite;
@@ -278,9 +283,6 @@
     transform-box: fill-box;
     transform-origin: center;
     animation: spin 90s linear infinite;
-  }
-  .art-breathe {
-    animation: breathe 4s ease-in-out infinite;
   }
 }
 
@@ -330,11 +332,6 @@
     transform: translateY(100%);
   }
 }
-@keyframes flow {
-  to {
-    stroke-dashoffset: -48;
-  }
-}
 @keyframes trace {
   from {
     stroke-dashoffset: 1.22;
@@ -346,11 +343,6 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes breathe {
-  50% {
-    opacity: 0.35;
   }
 }
 
