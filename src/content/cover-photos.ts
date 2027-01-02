@@ -1,10 +1,23 @@
 /**
- * Photos for the sample concept projects, by slug. An image uploaded in the dashboard replaces them.
+ * Photos for the starter and sample projects, by slug. They illustrate the subject and do not show the project itself.
+ * An image uploaded in the dashboard replaces them.
  * From Unsplash, free to use under https://unsplash.com/license. The comment is the photo's id on images.unsplash.com.
  */
-const photo = (name: string, alt: string) => ({ url: `/concepts/${name}-w1600.webp`, alt });
+const photo = (name: string, alt: string) => ({ url: `/covers/${name}-w1600.webp`, alt });
 
-export const CONCEPT_PHOTOS: Record<string, { url: string; alt: string }> = {
+export const COVER_PHOTOS: Record<string, { url: string; alt: string }> = {
+  // photo-1505751172876-fa1923c5c528
+  'charles-kulwa-memorial-hospital': photo('charles-kulwa-memorial-hospital', 'A stethoscope lying on a white sheet'),
+  // photo-1550751827-4bd374c3f58b
+  'college-cyber-arena': photo('college-cyber-arena', 'A circuit board glowing in the dark'),
+  // photo-1558494949-ef010cbdcc31
+  'ec-ai': photo('ec-ai', 'Server racks with coloured cables and green lights'),
+  // photo-1546069901-ba9599a7e63c
+  sahani: photo('sahani', 'A colourful bowl of food with eggs and fresh vegetables'),
+  // photo-1526374965328-7f61d4dc18c5
+  'pentest-swarm': photo('pentest-swarm', 'Columns of green code on a dark screen'),
+  // photo-1519389950473-47ba0277781c
+  'atc-cyber-alliance': photo('atc-cyber-alliance', 'People working on laptops around a shared table, seen from above'),
   // photo-1523805009345-7448845a9e53
   'concept-safari-lodge': photo('safari-lodge', 'A giraffe beside an acacia tree at sunset'),
   // photo-1509042239860-f550ce710b93

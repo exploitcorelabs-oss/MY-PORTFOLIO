@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { m } from 'framer-motion';
 import { useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { CONCEPT_PHOTOS } from '../content/concept-photos';
+import { COVER_PHOTOS } from '../content/cover-photos';
 import { useMedia } from '../lib/media';
 import { CATEGORIES, labelOf, PROJECT_STATUSES, type Project } from '../lib/types';
 import { ProjectArt } from './ProjectArt';
@@ -22,13 +22,13 @@ export function ProjectCover({
   className?: string;
 }) {
   const fill = `absolute inset-0 size-full object-cover ${className}`;
-  const sample = CONCEPT_PHOTOS[project.slug];
+  const photo = COVER_PHOTOS[project.slug];
   if (project.thumbnail_url) {
     return (
       <Picture src={project.thumbnail_url} alt={project.thumbnail_alt} sizes={sizes} eager={eager} preload={preload} className={`${fill} object-top`} />
     );
   }
-  if (sample) return <Picture src={sample.url} alt={sample.alt} sizes={sizes} eager={eager} preload={preload} className={fill} />;
+  if (photo) return <Picture src={photo.url} alt={photo.alt} sizes={sizes} eager={eager} preload={preload} className={fill} />;
   return <ProjectArt slug={project.slug} className={fill} />;
 }
 
