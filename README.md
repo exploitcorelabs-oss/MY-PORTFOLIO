@@ -42,6 +42,7 @@ Everything starting with `VITE_` ends up in the public bundle. Never put a servi
    1. `supabase/migrations/20261230140509_schema.sql`
    2. `supabase/migrations/20261230141828_access.sql`
    3. `supabase/seed.sql` for the starter content. It never overwrites existing rows.
+   4. Optional: `supabase/sample-projects.sql` for ten sample web projects, labelled as concepts. The file says how to remove them.
 
    With the Supabase CLI: `supabase link --project-ref <ref>`, then `supabase db push --include-seed`.
 2. **Turn off public sign-ups.** Under Authentication, Sign In / Providers, switch off "Allow new users to sign up". The site has no registration page, and an account without the admin role can do nothing, but there is no reason to allow accounts at all.

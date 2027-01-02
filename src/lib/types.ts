@@ -13,6 +13,7 @@ export const PROJECT_STATUSES = [
   { value: 'in_progress', label: 'In Progress' },
   { value: 'research', label: 'Research' },
   { value: 'archived', label: 'Archived' },
+  { value: 'concept', label: 'Concept' },
 ] as const;
 export type ProjectStatus = (typeof PROJECT_STATUSES)[number]['value'];
 

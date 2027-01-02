@@ -15,4 +15,5 @@ for file in migrations/*.sql; do run -f "$file"; done
 run -f seed.sql
 run -f seed.sql
 run -t -f tests/access.sql 2>&1 | grep -v '^\s*$' | sed 's/^psql:[^ ]* NOTICE: *//'
+run -f sample-projects.sql
 echo "Database checks passed."

@@ -157,15 +157,27 @@
     backdrop-filter: grayscale(1);
     mask: radial-gradient(20rem circle at var(--px, 50%) var(--py, 50%), transparent 40%, #000);
     opacity: 0;
-    transition: opacity 0.45s;
+    visibility: hidden;
+    transition: opacity 0.45s, visibility 0.45s;
     pointer-events: none;
   }
+  /* Moving rows: the hovered panel stands out, and drawings only animate while hovered. */
+  .marquee li {
+    transition: opacity 0.4s;
+  }
+  .marquee a:not(:hover, :focus-visible) svg * {
+    animation-play-state: paused;
+  }
   @media (hover: hover) {
+    .marquee:has(a:hover) li:not(:hover) {
+      opacity: 0.35;
+    }
     .edge-light:hover .photo-zoom {
       transform: translate(var(--shift-x, 0), var(--shift-y, 0)) scale(1.06);
     }
     .edge-light:hover .photo-spotlight {
       opacity: 1;
+      visibility: visible;
     }
   }
   @media (prefers-reduced-motion: reduce) {
