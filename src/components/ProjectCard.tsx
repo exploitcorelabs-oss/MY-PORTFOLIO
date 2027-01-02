@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { m } from 'framer-motion';
 import { useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { CONCEPT_PHOTOS } from '../content/concept-photos';
 import { useMedia } from '../lib/media';
 import { CATEGORIES, labelOf, PROJECT_STATUSES, type Project } from '../lib/types';
 import { ProjectArt } from './ProjectArt';
@@ -11,19 +12,24 @@ export function ProjectCover({
   project,
   sizes,
   eager,
+  preload,
   className = '',
 }: {
   project: Project;
   sizes?: string;
   eager?: boolean;
+  preload?: boolean;
   className?: string;
 }) {
   const fill = `absolute inset-0 size-full object-cover ${className}`;
-  return project.thumbnail_url ? (
-    <Picture src={project.thumbnail_url} alt={project.thumbnail_alt} sizes={sizes} eager={eager} className={`${fill} object-top`} />
-  ) : (
-    <ProjectArt slug={project.slug} className={fill} />
-  );
+  const sample = CONCEPT_PHOTOS[project.slug];
+  if (project.thumbnail_url) {
+    return (
+      <Picture src={project.thumbnail_url} alt={project.thumbnail_alt} sizes={sizes} eager={eager} preload={preload} className={`${fill} object-top`} />
+    );
+  }
+  if (sample) return <Picture src={sample.url} alt={sample.alt} sizes={sizes} eager={eager} preload={preload} className={fill} />;
+  return <ProjectArt slug={project.slug} className={fill} />;
 }
 
 /**
@@ -31,7 +37,7 @@ export function ProjectCover({
  * zooms and follows the pointer, which lights it while the rest dims to grey.
  * Goes inside an `.edge-light` box that calls `trackPointer`.
  */
-export function ProjectPhoto(props: { project: Project; sizes?: string; eager?: boolean }) {
+export function ProjectPhoto(props: { project: Project; sizes?: string; eager?: boolean; preload?: boolean }) {
   return (
     <>
       <div className="photo-zoom">
@@ -75,12 +81,14 @@ export function ProjectCard({
   project,
   heading: Heading = 'h3',
   panel = false,
+  preload,
   tabIndex,
 }: {
   project: Project;
   heading?: 'h2' | 'h3';
   /** The smaller size used in the moving rows. */
   panel?: boolean;
+  preload?: boolean;
   tabIndex?: number;
 }) {
   const canHover = useMedia('(hover: hover)');
@@ -101,7 +109,7 @@ export function ProjectCard({
           panel ? 'aspect-square sm:aspect-[4/3]' : 'aspect-[4/5] sm:aspect-[4/3]'
         }`}
       >
-        <ProjectPhoto project={project} sizes={panel ? '(min-width: 768px) 34vw, 70vw' : '(min-width: 768px) 50vw, 100vw'} />
+        <ProjectPhoto project={project} preload={preload} sizes={panel ? '(min-width: 768px) 34vw, 70vw' : '(min-width: 768px) 50vw, 100vw'} />
         <div className="absolute inset-x-0 bottom-0 bg-ink/90 px-5 pt-1 pb-5 before:absolute before:inset-x-0 before:bottom-full before:h-24 before:bg-linear-to-t before:from-ink/90 before:to-transparent sm:px-7 sm:pb-7">
           <ProjectMeta project={project} />
           <Heading className={`mt-2 ${panel ? 'text-2xl leading-tight tracking-tight' : 'text-heading'}`}>{project.title}</Heading>

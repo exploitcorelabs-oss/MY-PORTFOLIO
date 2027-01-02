@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { CONCEPT_ART } from './ConceptArt';
 
 /**
  * Drawn covers for projects without an uploaded image. Each starter project has
@@ -275,7 +274,6 @@ const ART: Record<string, () => ReactNode> = {
   sahani: Sahani,
   'pentest-swarm': Swarm,
   'atc-cyber-alliance': Alliance,
-  ...CONCEPT_ART,
 };
 
 export function ProjectArt({ slug, className }: { slug: string; className?: string }) {

@@ -1,5 +1,5 @@
 -- Ten sample web projects that fill the moving rows until real ones are added.
--- They are concepts, and are labelled as such. Their pictures are drawn in src/components/ConceptArt.tsx.
+-- They are concepts, and are labelled as such. Their photos are listed in src/content/concept-photos.ts.
 -- To remove them all: delete from public.projects where status = 'concept' and slug like 'concept-%';
 insert into public.projects (title, slug, short_description, full_description, category, status, featured, published, display_order)
 values

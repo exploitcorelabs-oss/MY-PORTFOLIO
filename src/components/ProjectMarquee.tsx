@@ -40,6 +40,8 @@ export function ProjectMarquee({ projects }: { projects: Project[] }) {
 
 function Row({ projects, direction, playing }: { projects: Project[]; direction: 1 | -1; playing: boolean }) {
   const x = useMotionValue(0);
+  // The row clips its overflow, so lazy images would only load at its edge. Load them all once it is close.
+  const [near, setNear] = useState(false);
   const row = useRef<HTMLDivElement>(null);
   const loop = useRef<HTMLUListElement>(null);
   const motion = useRef({ width: 0, speed: 0, held: false, visible: false, glide: 0 });
@@ -51,9 +53,12 @@ function Row({ projects, direction, playing }: { projects: Project[]; direction:
     const sight = new IntersectionObserver(([entry]) => (motion.current.visible = Boolean(entry?.isIntersecting)));
     size.observe(loop.current);
     sight.observe(row.current);
+    const approach = new IntersectionObserver(([entry]) => entry?.isIntersecting && setNear(true), { rootMargin: '900px' });
+    approach.observe(row.current);
     return () => {
       size.disconnect();
       sight.disconnect();
+      approach.disconnect();
     };
   }, []);
 
@@ -149,7 +154,7 @@ function Row({ projects, direction, playing }: { projects: Project[]; direction:
                     aria-hidden={repeat || undefined}
                     className="w-[clamp(17.5rem,34vw,31rem)] shrink-0 pr-4 sm:pr-5"
                   >
-                    <ProjectCard project={project} panel tabIndex={repeat ? -1 : undefined} />
+                    <ProjectCard project={project} panel preload={near} tabIndex={repeat ? -1 : undefined} />
                   </li>
                 );
               }),
